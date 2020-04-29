@@ -1,26 +1,50 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, {useEffect, useState} from "react";
+import game from "whatsthescore";
 
-function App() {
+const App = () => {
+  const [score, setScore] = useState(JSON.stringify(game.getRunningScore()));
+
+  const winPoint = () => {
+    game.winPoint();
+    setScore(JSON.stringify(game.getRunningScore()));
+  }
+
+  const losePoint = () => {
+    game.losePoint();
+    setScore(JSON.stringify(game.getRunningScore()));
+  }
+
+  const undoPoint = () => {
+    game.undo();
+    setScore(JSON.stringify(game.getRunningScore()));
+  }
+
+  async function fetchData() {
+    const response = await fetch("http://api.tvmaze.com/schedule/full");
+    const tvStuff = await response.json();
+    debugger;
+    // res
+    //   .json()
+    //   .then(res => setPlanets(res))
+    //   .catch(err => setErrors(err));
+  }
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <React.Fragment>
+      <div>Hello</div>
+      <div>{score}</div>
+
+      <div>
+        <button onClick={winPoint}>+</button>
+        <button onClick={losePoint}>-</button>
+        <button onClick={undoPoint}>undo</button>
+      </div>
+    </React.Fragment>
   );
-}
+};
 
 export default App;
