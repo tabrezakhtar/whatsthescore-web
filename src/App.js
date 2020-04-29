@@ -20,9 +20,9 @@ const App = () => {
   }
 
   async function fetchData() {
-    const response = await fetch("http://api.tvmaze.com/schedule/full");
-    const tvStuff = await response.json();
-    debugger;
+    //const response = await fetch("http://api.tvmaze.com/schedule/full");
+    //const tvStuff = await response.json();
+    //debugger;
     // res
     //   .json()
     //   .then(res => setPlanets(res))
