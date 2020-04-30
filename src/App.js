@@ -35,7 +35,7 @@ const App = () => {
 
   return (
     <React.Fragment>
-      <div>Hello</div>
+      <div>whatsthescore</div>
       <div>{score}</div>
 
       <div>

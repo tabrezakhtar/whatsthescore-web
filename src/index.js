@@ -3,8 +3,7 @@ import ReactDOM from 'react-dom';
 import * as serviceWorker from './serviceWorker';
 import { BrowserRouter, Switch, Route } from 'react-router-dom'
 
-import './index.css';
-import 'normalize.css';
+import './sass/main.scss';
 import App from './App';
 
 ReactDOM.render(
