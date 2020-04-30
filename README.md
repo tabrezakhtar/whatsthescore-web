@@ -1,3 +1,5 @@
-App to keep running score of tennis match.
+`npm start`
 
-https://whatsthescore-web.herokuapp.com
+`npm test`
+
+`npm build`
