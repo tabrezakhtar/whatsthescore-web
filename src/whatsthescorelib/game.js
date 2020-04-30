@@ -239,4 +239,4 @@ class Game {
 
 }
 
-module.exports = new Game;
+module.exports = new Game();
