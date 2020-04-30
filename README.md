@@ -1,3 +1,7 @@
-App to keep running score of tennis match.
+`npm start`
 
-https://whatsthescore-web.herokuapp.com
+`npm test`
+
+`npm build`
+
+Heroku buildpack - https://elements.heroku.com/buildpacks/mars/create-react-app-buildpack
