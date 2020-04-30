@@ -1,22 +1,23 @@
 import React, {useEffect, useState} from "react";
 import game from './whatsthescorelib/game';
+import ScoreBoard from './scoreboard';
 
 const App = () => {
-  const [score, setScore] = useState(JSON.stringify(game.getRunningScore()));
+  const [score, setScore] = useState(game.getRunningScore());
 
   const winPoint = () => {
     game.winPoint();
-    setScore(JSON.stringify(game.getRunningScore()));
+    setScore(game.getRunningScore());
   }
 
   const losePoint = () => {
     game.losePoint();
-    setScore(JSON.stringify(game.getRunningScore()));
+    setScore(game.getRunningScore());
   }
 
   const undoPoint = () => {
     game.undo();
-    setScore(JSON.stringify(game.getRunningScore()));
+    setScore(game.getRunningScore());
   }
 
   async function fetchData() {
@@ -34,16 +35,15 @@ const App = () => {
   }, []);
 
   return (
-    <React.Fragment>
-      <div>whatsthescore</div>
-      <div>{score}</div>
+    <div class="main">
+      <ScoreBoard score={score}/>
 
       <div>
         <button onClick={winPoint}>+</button>
         <button onClick={losePoint}>-</button>
         <button onClick={undoPoint}>undo</button>
       </div>
-    </React.Fragment>
+    </div>
   );
 };
 
