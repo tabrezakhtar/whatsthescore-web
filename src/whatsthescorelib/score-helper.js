@@ -8,4 +8,4 @@ class ScoreHelper {
   }
 }
 
-module.exports = new ScoreHelper;
+export default new ScoreHelper();

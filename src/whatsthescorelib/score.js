@@ -6,4 +6,4 @@ const score = {
   WON: 5
 }
 
-module.exports = score;
+export default score;

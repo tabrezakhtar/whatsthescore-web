@@ -1,4 +1,4 @@
-const score = require('./score');
+import score from './score';
 
 class Game {
   constructor() {
@@ -239,4 +239,4 @@ class Game {
 
 }
 
-module.exports = new Game();
+export default new Game();
