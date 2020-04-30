@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import game from "whatsthescore";
+import game from "./lib/whatsthescore/game";
 
 const App = () => {
   const [score, setScore] = useState(JSON.stringify(game.getRunningScore()));
