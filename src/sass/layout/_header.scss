@@ -1,14 +1,25 @@
 .header {
   box-sizing: initial;
-  background-color: $colour-blue-5;
+  background-color: $colour-light-purple;
   min-height: 3rem;
   padding: 1rem;
   display: flex;
   flex-wrap: wrap;
 
   &__logo {
-    flex: 1;
-    align-self: center;
+    //flex: 1;
+    //align-self: center;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  &__logo-box {
+    // position: absolute;
+    // top: 4rem;
+    // left: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   &__menu {

@@ -9,7 +9,9 @@ import App from './App';
 ReactDOM.render(
   <BrowserRouter>
     <header className="header">
-      <span className="header__logo">whatsthescore</span>
+      <div class="header__logo-box">
+        <img src="/ball.png" alt="Logo" class="header__logo"/>
+      </div>
 {/* 
       <ul className="header__menu">
         <li className="menu__item"><Link to="/">2x2</Link></li>
@@ -25,7 +27,9 @@ ReactDOM.render(
       <Route exact path='/' component={App}/>
     </Switch>
 
-    <footer className="footer">footer</footer>
+    <footer className="footer">
+      <div>Icons made by <a href="https://www.flaticon.com/authors/freepik" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a></div>
+    </footer>
   </BrowserRouter>, document.getElementById('root'));
 
 serviceWorker.unregister();
