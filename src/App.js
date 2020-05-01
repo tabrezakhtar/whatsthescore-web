@@ -12,6 +12,8 @@ const App = () => {
 
   const losePoint = () => {
     game.losePoint();
+    debugger;
+    console.log(game.getRunningScore());
     setScore(game.getRunningScore());
   }
 
@@ -35,7 +37,7 @@ const App = () => {
   }, []);
 
   return (
-    <div class="main">
+    <div className="main">
       <ScoreBoard score={score}/>
 
       <div>

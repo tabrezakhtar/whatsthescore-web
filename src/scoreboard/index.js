@@ -1,11 +1,15 @@
 import React from 'react';
-import score from '../whatsthescorelib/score';
+import Players from './players';
+import Set from './set';
 
-const ScoreBoard = props => {
+const ScoreBoard = ({score}) => {
+  debugger;
   return (
-    <div>
-      scoreboard
-      {props.score.player1} - {props.score.player2}
+    <div className="scoreboard">
+      <div className="scoreboard__running-score">{score.player1} - {score.player2}</div>  
+      {JSON.stringify(score)}
+      <Players />
+      <Set games={score.games}/>
     </div>
   )
 }
