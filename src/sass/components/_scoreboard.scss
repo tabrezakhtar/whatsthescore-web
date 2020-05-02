@@ -1,6 +1,8 @@
 .scoreboard {
   &__running-score {
     display: flex;
+    justify-content: center;
+    font-size: 15rem;
     background-color: green;
   }
 }

@@ -41,9 +41,9 @@ const App = () => {
       <ScoreBoard score={score}/>
 
       <div>
-        <button onClick={winPoint}>+</button>
-        <button onClick={losePoint}>-</button>
-        <button onClick={undoPoint}>undo</button>
+        <button className="button" onClick={winPoint}>+</button>
+        <button className="button" onClick={losePoint}>-</button>
+        <button className="button" onClick={undoPoint}>undo</button>
       </div>
     </div>
   );
