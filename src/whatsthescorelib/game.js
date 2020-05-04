@@ -40,11 +40,7 @@ class Game {
   }
 
   endGame() {
-    this.player1 = 0;
-    this.player2 = 0;
-    this.tiebreak = false;
-    this.player1Tiebreak = 0;
-    this.player2Tiebreak = 0;
+    this.reset();
     this.pointsIndex = 0;
     this.runningScore = [{
       player1: 0,

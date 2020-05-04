@@ -38,13 +38,16 @@ const App = () => {
 
   return (
     <div className="main">
-      <ScoreBoard score={score}/>
+      <div className="big-score">{score.player1} - {score.player2}</div>
 
-      <div>
-        <button className="button" onClick={winPoint}>+</button>
+      <div className="controls">
         <button className="button" onClick={losePoint}>-</button>
+        <button className="button" onClick={winPoint}>+</button>
         <button className="button" onClick={undoPoint}>undo</button>
+        <button className="button" onClick={undoPoint}>clear</button>
       </div>
+      
+      <ScoreBoard score={score}/>
     </div>
   );
 };

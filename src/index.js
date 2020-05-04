@@ -10,7 +10,7 @@ ReactDOM.render(
   <BrowserRouter>
     <header className="header">
       <div class="header__logo-box">
-        <img src="/ball.png" alt="Logo" class="header__logo"/>
+        <img src="/ball.png" alt="Logo" class="header__logo"/>whatsthescore
       </div>
 {/* 
       <ul className="header__menu">
