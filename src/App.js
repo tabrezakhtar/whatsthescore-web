@@ -12,8 +12,6 @@ const App = () => {
 
   const losePoint = () => {
     game.losePoint();
-    debugger;
-    console.log(game.getRunningScore());
     setScore(game.getRunningScore());
   }
 
@@ -41,10 +39,17 @@ const App = () => {
       <div className="big-score">{score.player1} - {score.player2}</div>
 
       <div className="controls">
-        <button className="button" onClick={losePoint}>-</button>
-        <button className="button" onClick={winPoint}>+</button>
-        <button className="button" onClick={undoPoint}>undo</button>
-        <button className="button" onClick={undoPoint}>clear</button>
+        <div></div>
+        
+        <div>
+          <button className="big-button" onClick={losePoint}>-</button>
+          <button className="big-button" onClick={winPoint}>+</button>
+        </div>
+
+        <div className="controls__rhs">
+          <button className="small-button" onClick={undoPoint}>undo</button>
+          <button className="small-button" onClick={undoPoint}>clear</button>
+        </div>
       </div>
       
       <ScoreBoard score={score}/>

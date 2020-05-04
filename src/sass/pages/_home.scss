@@ -5,5 +5,18 @@
 
 .controls {
   display: flex;
-  justify-content: center;
+  padding: 2rem;
+
+  & > * {
+    flex: 1 1 calc(30%);
+    width: 33.33333%;
+    text-align: center;
+  }
+
+  &__rhs {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    align-self: center;
+  }
 }

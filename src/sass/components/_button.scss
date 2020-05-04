@@ -2,6 +2,16 @@
 // This file contains all styles related to the button component.
 // -----------------------------------------------------------------------------
 
-.button {
+.big-button {
   font-size: 10rem;
+  border-radius: 1rem;
+  width: 12rem;
+  margin: 1.5rem;
+}
+
+.small-button {
+  padding: 1rem;
+  width: 6rem;
+  margin: 1rem;
+  border-radius: 1rem;
 }
