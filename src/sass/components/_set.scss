@@ -1,11 +1,11 @@
 .set {
   flex-direction: column;
   flex: 0 1;
-  border-left: white 0.3rem solid;
+  border-left: #FFFFFF 0.3rem solid;
   
   & > * {
     padding: 1rem;
-    background-color: blueviolet;
+    background-color: #448AFF;
   }
 
   & :first-child {

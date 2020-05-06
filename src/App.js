@@ -40,7 +40,7 @@ function App() {
 
       <div className="controls">
         <div className="controls__lhs">
-          <ScoreBoard score={score}/>
+          
         </div>
         
         <div>
@@ -53,10 +53,11 @@ function App() {
           <button className="small-button" onClick={undoPoint}>clear</button>
         </div>
       </div>
-      
-      <div>
-        {/* <ScoreBoard score={score}/> */}
-      </div>
+
+      <footer className="footer">
+        <ScoreBoard score={score}/>
+        {/* <div>Icons made by <a href="https://www.flaticon.com/authors/freepik" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a></div> */}
+      </footer>
     </div>
   );
 };
