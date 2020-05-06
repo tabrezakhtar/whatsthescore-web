@@ -7,6 +7,8 @@ function ScoreBoard({score}) {
     <div className="scoreboard">
       <Players />
       <Set games={score.games}/>
+      <Set games={score.games}/>
+      <Set games={score.games}/>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 .set {
   flex-direction: column;
-  flex: 1 1 calc(30%);
-  border-left: white 0.5rem solid;
+  flex: 0 1;
+  border-left: white 0.3rem solid;
   
   & > * {
     padding: 1rem;

@@ -1,16 +1,23 @@
 .main {
   padding: 1rem;
-  background-color: $colour-dark-purple;
+  background-color: $primary-color-light;
 }
 
 .controls {
   display: flex;
   padding: 2rem;
+  color: $primary-color-text;
 
   & > * {
     flex: 1 1 calc(30%);
     width: 33.33333%;
     text-align: center;
+  }
+
+  &__lhs {
+    display: flex;
+    align-items: flex-end;
+    align-self: center;
   }
 
   &__rhs {

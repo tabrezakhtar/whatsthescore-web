@@ -39,7 +39,9 @@ function App() {
       <div className="big-score">{score.player1} - {score.player2}</div>
 
       <div className="controls">
-        <div></div>
+        <div className="controls__lhs">
+          <ScoreBoard score={score}/>
+        </div>
         
         <div>
           <button className="big-button" onClick={losePoint}>-</button>
@@ -53,7 +55,7 @@ function App() {
       </div>
       
       <div>
-        <ScoreBoard score={score}/>
+        {/* <ScoreBoard score={score}/> */}
       </div>
     </div>
   );
