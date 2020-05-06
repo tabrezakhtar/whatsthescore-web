@@ -2,20 +2,20 @@ import React, {useEffect, useState} from "react";
 import game from './whatsthescorelib/game';
 import ScoreBoard from './scoreboard';
 
-const App = () => {
+function App() {
   const [score, setScore] = useState(game.getRunningScore());
 
-  const winPoint = () => {
+  function winPoint() {
     game.winPoint();
     setScore(game.getRunningScore());
   }
 
-  const losePoint = () => {
+  function losePoint() {
     game.losePoint();
     setScore(game.getRunningScore());
   }
 
-  const undoPoint = () => {
+  function undoPoint() {
     game.undo();
     setScore(game.getRunningScore());
   }
@@ -52,7 +52,9 @@ const App = () => {
         </div>
       </div>
       
-      <ScoreBoard score={score}/>
+      <div>
+        <ScoreBoard score={score}/>
+      </div>
     </div>
   );
 };

@@ -8,7 +8,7 @@ import App from './App';
 ReactDOM.render(
   <BrowserRouter>
     <header className="header">
-      <div class="header__logo-box">
+      <div className="header__logo-box">
         <img src="/ball.png" alt="Logo" class="header__logo"/>whatsthescore
       </div>
 

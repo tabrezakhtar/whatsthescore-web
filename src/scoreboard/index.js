@@ -2,7 +2,7 @@ import React from 'react';
 import Players from './players';
 import Set from './set';
 
-const ScoreBoard = ({score}) => {
+function ScoreBoard({score}) {
   return (
     <div className="scoreboard">
       <Players />

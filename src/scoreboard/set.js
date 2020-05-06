@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Set = ({games}) => {
+function Set({games}) {
   let p1Score = 0;
   let p2Score = 0;
 

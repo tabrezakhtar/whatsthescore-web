@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Players = props => {
+function Players(props) {
   return (
     <div className="players">
       <div>
