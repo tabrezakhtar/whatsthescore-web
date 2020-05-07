@@ -6,6 +6,11 @@ function App() {
   const [score, setScore] = useState(game.getRunningScore());
   console.log(game.getRunningScore());
 
+  let isMatchDone = '';
+  if (score.sets && score.sets.length > 4) {
+    isMatchDone = ' disabled';
+  }
+
   function winPoint() {
     game.winPoint();
     setScore(game.getRunningScore());
@@ -18,6 +23,11 @@ function App() {
 
   function undoPoint() {
     game.undo();
+    setScore(game.getRunningScore());
+  }
+
+  function endMatch() {
+    game.endGame();
     setScore(game.getRunningScore());
   }
 
@@ -45,13 +55,13 @@ function App() {
         </div>
         
         <div>
-          <button className="big-button" onClick={losePoint}>-</button>
-          <button className="big-button" onClick={winPoint}>+</button>
+          <button disabled={isMatchDone} className="big-button" onClick={losePoint}>-</button>
+          <button disabled={isMatchDone} className="big-button" onClick={winPoint}>+</button>
         </div>
 
         <div className="controls__rhs">
           <button className="small-button" onClick={undoPoint}>undo</button>
-          <button className="small-button" onClick={undoPoint}>clear</button>
+          <button className="small-button" onClick={endMatch}>clear</button>
         </div>
       </div>
 
