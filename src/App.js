@@ -4,7 +4,6 @@ import ScoreBoard from './scoreboard';
 
 function App() {
   const [score, setScore] = useState(game.getRunningScore());
-  console.log(game.getRunningScore());
 
   let isMatchDone = '';
   if (score.sets && score.sets.length > 4) {
@@ -67,7 +66,6 @@ function App() {
 
       <footer className="footer">
         <ScoreBoard score={score}/>
-        {/* <div>Icons made by <a href="https://www.flaticon.com/authors/freepik" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a></div> */}
       </footer>
     </div>
   );

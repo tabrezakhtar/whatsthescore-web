@@ -26,9 +26,9 @@
     align-items: stretch;
 
     .menu__item {
-      &:hover {
-        background-color: $accent-color;
-      }
+      // &:hover {
+      //   background-color: $accent-color;
+      // }
     }
 
     .menu__item a {
@@ -38,11 +38,23 @@
         text-decoration: none;
         cursor: pointer;
         color: inherit;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      &:hover {
+        background-color: $accent-color;
       }
     }
 
+    &-active {
+      background-color: $accent-color;
+    }
+
     & > * {
-      padding: 1rem;
+      //padding: 1rem;
     }
 
     @media (max-width: 550px) {
