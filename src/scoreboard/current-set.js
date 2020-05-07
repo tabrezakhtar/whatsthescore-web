@@ -1,6 +1,6 @@
 import React from 'react';
 
-function Set({games}) {
+function CurrentSet({games}) {
   let p1Score = 0;
   let p2Score = 0;
 
@@ -21,4 +21,4 @@ function Set({games}) {
   )
 }
 
-export default Set;
+export default CurrentSet;

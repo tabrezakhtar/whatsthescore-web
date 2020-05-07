@@ -4,6 +4,7 @@ import ScoreBoard from './scoreboard';
 
 function App() {
   const [score, setScore] = useState(game.getRunningScore());
+  console.log(game.getRunningScore());
 
   function winPoint() {
     game.winPoint();

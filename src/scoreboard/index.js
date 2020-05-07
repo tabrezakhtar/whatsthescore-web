@@ -1,14 +1,17 @@
 import React from 'react';
 import Players from './players';
-import Set from './set';
+import CurrentSet from './current-set';
+import CompletedSet from './completed-set';
 
 function ScoreBoard({score}) {
+
+  const completedSets = score.sets ? score.sets.map(set => <CompletedSet set={set} />): null;
+
   return (
     <div className="scoreboard">
       <Players />
-      <Set games={score.games}/>
-      <Set games={score.games}/>
-      <Set games={score.games}/>
+      <div className="completed-set-container">{completedSets}</div>
+      <CurrentSet games={score.games}/>
     </div>
   )
 }
