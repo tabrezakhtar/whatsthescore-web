@@ -2,14 +2,13 @@
   box-sizing: initial;
   background-color: $primary-color;
   min-height: 3rem;
-  padding: 1rem;
   display: flex;
   flex-wrap: wrap;
   color: $primary-color-light;
   font-size: 2rem;
 
   &__logo {
-    padding-right: 1rem;
+    padding: 1rem 1rem;
     width: 2rem;
     height: 2rem;
   }
@@ -23,7 +22,13 @@
   &__menu {
     list-style: none;
     display: flex;
-    align-items: center;
+    align-items: stretch;
+
+    .menu__item {
+      &:hover {
+        background-color: $accent-color;
+      }
+    }
 
     .menu__item a {
       &:link,
@@ -36,7 +41,7 @@
     }
 
     & > * {
-      padding: 0 1rem;
+      padding: 1rem;
     }
 
     @media (max-width: 550px) {
