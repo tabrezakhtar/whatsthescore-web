@@ -14,6 +14,7 @@ ReactDOM.render(
 
       <ul className="header__menu">
         <li className="menu__item"><Link to="/">Stats</Link></li>
+        <li className="menu__item"><Link to="/">Stats</Link></li>
         <li className="menu__item"><Link to="/three">About</Link></li>
       </ul>
         
