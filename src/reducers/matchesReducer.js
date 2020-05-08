@@ -6,6 +6,9 @@ export default function postReducer(state = initialState, action) {
   switch (action.type) {
     case 'GET_MATCHES':
       return { ...state }
+    case 'ADD_MATCH':
+      debugger;
+      return { ...state }
     default:
       return state
   }

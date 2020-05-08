@@ -3,7 +3,7 @@ import { connect } from 'react-redux'
 import game from './whatsthescorelib/game';
 import ScoreBoard from './scoreboard';
 
-function App({matches}) {
+function App({matches, dispatch}) {
   const [score, setScore] = useState(game.getRunningScore());
 
   let isMatchDone = '';
@@ -14,6 +14,7 @@ function App({matches}) {
   function winPoint() {
     game.winPoint();
     setScore(game.getRunningScore());
+    dispatch({type: 'ADD_MATCH', payload: '6-2'});
   }
 
   function losePoint() {
