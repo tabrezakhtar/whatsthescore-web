@@ -2,15 +2,21 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import * as serviceWorker from './serviceWorker';
 import { BrowserRouter, NavLink, Switch, Route } from 'react-router-dom'
+import { createStore } from 'redux'
+import { Provider } from 'react-redux'
+import rootReducer from './reducers'
+
 import './sass/main.scss';
 import App from './App';
 import Matches from './matches';
 import About from './about';
 
-import ThemeContext from "./themeContext";
+const store = createStore(
+  rootReducer
+)
 
 ReactDOM.render(
-  <ThemeContext.Provider value={'light'}>
+  <Provider store={store}>
     <BrowserRouter>
       <header className="header">
         <div className="header__logo-box">
@@ -31,7 +37,6 @@ ReactDOM.render(
         <Route exact path='/about' component={About}/>
       </Switch>
     </BrowserRouter>
-  </ThemeContext.Provider>
-  ,document.getElementById('root'));
+  </Provider>, document.getElementById('root'));
 
 serviceWorker.unregister();

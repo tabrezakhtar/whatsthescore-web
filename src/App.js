@@ -1,12 +1,10 @@
-import React, {useEffect, useState, useContext} from "react";
+import React, {useEffect, useState} from "react";
+import { connect } from 'react-redux'
 import game from './whatsthescorelib/game';
 import ScoreBoard from './scoreboard';
-import ThemeContext from "./themeContext";
 
-function App() {
+function App({matches}) {
   const [score, setScore] = useState(game.getRunningScore());
-
-  const theme = useContext(ThemeContext);
 
   let isMatchDone = '';
   if (score.sets && score.sets.length > 4) {
@@ -34,6 +32,7 @@ function App() {
   }
 
   function endMatch() {
+    // setThemeMode('black');
     game.endGame();
     setScore(game.getRunningScore());
   }
@@ -80,4 +79,9 @@ function App() {
   );
 };
 
-export default App;
+const mapStateToProps = state => ({
+  matches: state.matches
+})
+
+export default connect(mapStateToProps)(App)
+
