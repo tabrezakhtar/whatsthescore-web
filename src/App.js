@@ -1,9 +1,12 @@
-import React, {useEffect, useState} from "react";
+import React, {useEffect, useState, useContext} from "react";
 import game from './whatsthescorelib/game';
 import ScoreBoard from './scoreboard';
+import ThemeContext from "./themeContext";
 
 function App() {
   const [score, setScore] = useState(game.getRunningScore());
+
+  const theme = useContext(ThemeContext);
 
   let isMatchDone = '';
   if (score.sets && score.sets.length > 4) {
@@ -22,6 +25,11 @@ function App() {
 
   function undoPoint() {
     game.undo();
+    setScore(game.getRunningScore());
+  }
+
+  function reset() {
+    game.reset();
     setScore(game.getRunningScore());
   }
 
@@ -59,8 +67,9 @@ function App() {
         </div>
 
         <div className="controls__rhs">
-          <button className="small-button" onClick={undoPoint}>undo</button>
-          <button className="small-button" onClick={endMatch}>clear</button>
+          <button className="small-button" onClick={undoPoint}>Undo Point</button>
+          <button className="small-button" onClick={reset}>Reset</button>
+          <button className="small-button" onClick={endMatch}>Finish match</button>
         </div>
       </div>
 
