@@ -7,8 +7,10 @@ export default function postReducer(state = initialState, action) {
     case 'GET_MATCHES':
       return { ...state }
     case 'ADD_MATCH':
-      debugger;
-      return { ...state }
+      return { 
+        ...state,
+        completedMatches: [...state.completedMatches, action.payload]
+      }
     default:
       return state
   }
