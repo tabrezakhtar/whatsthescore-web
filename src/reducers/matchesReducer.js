@@ -1,5 +1,5 @@
 export const initialState = {
-  completedMatches: ['6-0'],
+  completedMatches: [],
 }
 
 export default function postReducer(state = initialState, action) {

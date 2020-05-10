@@ -1,13 +1,24 @@
 import React from 'react'
+import { connect } from 'react-redux'
 
-function Matches() {
+function Matches({matches}) {
   return (
     <div className="matches">
       <p className="description">
         Completed Matches
       </p>
+
+      <ul>
+        {
+          matches.completedMatches.map(m => <li>{JSON.stringify(m)}</li>)
+        }
+      </ul>
     </div>
   )
 }
 
-export default Matches;
+const mapStateToProps = state => ({
+  matches: state.matches
+})
+
+export default connect(mapStateToProps)(Matches)

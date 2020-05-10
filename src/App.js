@@ -14,7 +14,6 @@ function App({matches, dispatch}) {
   function winPoint() {
     game.winPoint();
     setScore(game.getRunningScore());
-    dispatch({type: 'ADD_MATCH', payload: '6-2'});
   }
 
   function losePoint() {
@@ -33,9 +32,9 @@ function App({matches, dispatch}) {
   }
 
   function endMatch() {
-    // setThemeMode('black');
-    game.endGame();
     setScore(game.getRunningScore());
+    dispatch({type: 'ADD_MATCH', payload: game.getRunningScore()});
+    game.endGame();
   }
 
   async function fetchData() {
