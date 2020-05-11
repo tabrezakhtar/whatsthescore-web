@@ -8,6 +8,14 @@
     background-color: $accent-color;
   }
 
+  div {
+    display: flex;
+
+    span {
+      font-size: 0.5em;
+    }
+  }
+
   &-completed {
     & > * {
       background-color: $primary-text-color;
