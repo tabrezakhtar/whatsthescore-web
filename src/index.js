@@ -20,7 +20,7 @@ ReactDOM.render(
     <BrowserRouter>
       <header className="header">
         <div className="header__logo-box">
-          <img src="/ball.png" alt="Logo" className="header__logo"/>whatsthescore
+          <NavLink to='/'><img src="/ball.png" alt="Logo" className="header__logo"/><span>whatsthescore</span></NavLink>
         </div>
 
         <ul className="header__menu">

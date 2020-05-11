@@ -1,6 +1,7 @@
 import React from 'react';
 
-function CompletedSet({set, isTiebreak}) {
+function CompletedSet({set}) {
+  const isTiebreak = set.split(' ').length > 1;
   let p1Score = 0;
   let p2Score = 0;
   let p1TbScore = null;

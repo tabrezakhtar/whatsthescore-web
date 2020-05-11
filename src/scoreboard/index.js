@@ -5,7 +5,7 @@ import CompletedSet from './completed-set';
 
 function ScoreBoard({score}) {
 
-  const completedSets = score.sets ? score.sets.map(set => <CompletedSet set={set} isTiebreak={score.tiebreak} />): null;
+  const completedSets = score.sets ? score.sets.map(set => <CompletedSet set={set}/>): null;
 
   return (
     <div className="scoreboard">
