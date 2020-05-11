@@ -31,11 +31,13 @@ ReactDOM.render(
           
       </header>
 
-      <Switch>
-        <Route exact path='/' component={App}/>
-        <Route exact path='/matches' component={Matches}/>
-        <Route exact path='/about' component={About}/>
-      </Switch>
+      <div className="main">
+        <Switch>
+          <Route exact path='/' component={App}/>
+          <Route exact path='/matches' component={Matches}/>
+          <Route exact path='/about' component={About}/>
+        </Switch>
+      </div>
     </BrowserRouter>
   </Provider>, document.getElementById('root'));
 

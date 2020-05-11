@@ -52,7 +52,7 @@ function App({matches, dispatch}) {
   }, []);
 
   return (
-    <div className="main">
+    <React.Fragment>
       <div className="big-score">{score.player1} - {score.player2}</div>
 
       <div className="controls">
@@ -75,7 +75,7 @@ function App({matches, dispatch}) {
       <footer className="footer">
         <ScoreBoard score={score}/>
       </footer>
-    </div>
+    </React.Fragment>
   );
 };
 

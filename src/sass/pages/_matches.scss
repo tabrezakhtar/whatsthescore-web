@@ -1,0 +1,14 @@
+.matches {
+  padding: 2rem;
+  color: $primary-text-color;
+}
+
+.scoreContainer {
+  color: $primary-color-light;
+  justify-content: left;
+
+  .scoreboard {
+    justify-content: left;
+    padding-bottom: 2rem;
+  }
+}
