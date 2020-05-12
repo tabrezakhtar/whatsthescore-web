@@ -1,12 +1,11 @@
-import React, {useEffect, useState} from "react";
+import React, {useEffect} from "react";
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import game from './whatsthescorelib/game';
 import ScoreBoard from './scoreboard';
 
 function App({matches, dispatch, history}) {
-  const [score, setScore] = useState(game.getRunningScore());
-
+  const score = matches.runningScore;
   let isMatchDone = '';
   if (score.sets && score.sets.length > 4) {
     isMatchDone = ' disabled';
@@ -14,26 +13,26 @@ function App({matches, dispatch, history}) {
 
   function winPoint() {
     game.winPoint();
-    setScore(game.getRunningScore());
+    dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
   }
 
   function losePoint() {
     game.losePoint();
-    setScore(game.getRunningScore());
+    dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
   }
 
   function undoPoint() {
     game.undo();
-    setScore(game.getRunningScore());
+    dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
   }
 
   function reset() {
     game.reset();
-    setScore(game.getRunningScore());
+    dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
   }
 
   function endMatch() {
-    setScore(game.getRunningScore());
+    dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
     dispatch({type: 'ADD_MATCH', payload: game.getRunningScore()});
     game.endGame();
     history.push('/matches');
