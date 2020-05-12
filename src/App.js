@@ -1,9 +1,10 @@
 import React, {useEffect, useState} from "react";
-import { connect } from 'react-redux'
+import { connect } from 'react-redux';
+import { withRouter } from 'react-router-dom';
 import game from './whatsthescorelib/game';
 import ScoreBoard from './scoreboard';
 
-function App({matches, dispatch}) {
+function App({matches, dispatch, history}) {
   const [score, setScore] = useState(game.getRunningScore());
 
   let isMatchDone = '';
@@ -35,6 +36,7 @@ function App({matches, dispatch}) {
     setScore(game.getRunningScore());
     dispatch({type: 'ADD_MATCH', payload: game.getRunningScore()});
     game.endGame();
+    history.push('/matches');
   }
 
   async function fetchData() {
@@ -83,5 +85,5 @@ const mapStateToProps = state => ({
   matches: state.matches
 })
 
-export default connect(mapStateToProps)(App)
+export default withRouter(connect(mapStateToProps)(App))
 
