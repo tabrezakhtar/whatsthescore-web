@@ -8,6 +8,10 @@
   font-size: 2rem;
   font-weight: bold;
 
+  @media (max-width: $small-3) {
+    display: block;
+  }
+
   &__logo {
     padding: 1rem 1rem;
     width: 2rem;
@@ -34,6 +38,11 @@
     list-style: none;
     display: flex;
     align-items: stretch;
+
+    @media (max-width: $small-3) {
+      background-color: $primary-color-dark;
+      display: block;
+    }
 
     .menu__item {
       // &:hover {

@@ -7,10 +7,20 @@
   padding: 2rem;
   color: $primary-text-color-light;
 
+  @media (max-width: $small-1) {
+    display: block;
+    //padding: 1rem;
+  }
+
+  @media (max-width: $medium-1) {
+    padding-top: 0;
+  }
+
   &__middle {
     flex: 1 1 calc(30%);
     width: 33.33333%;
     text-align: center;
+    align-self: center;
 
     @media (max-width: $medium-1) {
       flex: 1 1 calc(30%);
@@ -18,6 +28,10 @@
 
     @media (max-width: $small-1) {
       align-self: center;
+    }
+
+    @media (max-width: $small-1) {
+      width: auto;
     }
   }
 
@@ -27,7 +41,7 @@
     align-self: center;
     width: 8rem;
 
-    @media (max-width: $medium-2) {
+    @media (max-width: $medium-3) {
       display: none;
     }
   }
@@ -37,5 +51,11 @@
     flex-direction: column;
     align-items: flex-end;
     align-self: center;
+
+    @media (max-width: $small-1) {
+      flex-direction: row;
+      align-items: initial;
+      justify-content: center;
+    }
   }
 }
