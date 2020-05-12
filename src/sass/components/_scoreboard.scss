@@ -13,4 +13,12 @@
   border-radius: 1rem;
   font-family: LedDisplay, sans-serif;
   box-shadow: 1rem 3rem 3rem rgba($secondary-color-light, 1);
+
+  @media (max-width: $medium-2) {
+    font-size: 12rem;
+  }
+
+  @media (max-width: $small-2) {
+    font-size: 10rem;
+  }
 }

@@ -5,18 +5,31 @@
 .controls {
   display: flex;
   padding: 2rem;
-  color: $primary-color-text;
+  color: $primary-text-color-light;
 
-  & > * {
+  &__middle {
     flex: 1 1 calc(30%);
     width: 33.33333%;
     text-align: center;
+
+    @media (max-width: $medium-1) {
+      flex: 1 1 calc(30%);
+    }
+
+    @media (max-width: $small-1) {
+      align-self: center;
+    }
   }
 
   &__lhs {
     display: flex;
     align-items: flex-end;
     align-self: center;
+    width: 8rem;
+
+    @media (max-width: $medium-2) {
+      display: none;
+    }
   }
 
   &__rhs {

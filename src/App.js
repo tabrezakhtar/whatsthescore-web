@@ -60,7 +60,7 @@ function App({matches, dispatch}) {
           
         </div>
         
-        <div>
+        <div className="controls__middle">
           <button disabled={isMatchDone} className="big-button" onClick={losePoint}>-</button>
           <button disabled={isMatchDone} className="big-button" onClick={winPoint}>+</button>
         </div>

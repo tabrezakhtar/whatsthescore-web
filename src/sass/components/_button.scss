@@ -8,7 +8,22 @@
   width: 12rem;
   margin: 1.5rem;
   background-color: $secondary-accent-color;
-  color: $primary-text-color;
+  color: $primary-text-color-dark;
+
+  @media (max-width: $medium-2) {
+    font-size: 17rem;
+    width: 14rem;
+  }
+
+  @media (max-width: $small-1) {
+    font-size: 12rem;
+    width: 12rem;
+  }
+
+  @media (max-width: $small-2) {
+    font-size: 10rem;
+    width: 10rem;
+  }
 }
 
 .small-button {
@@ -17,5 +32,5 @@
   margin: 1rem;
   border-radius: 1rem;
   background-color: $secondary-accent-color;
-  color: $primary-text-color;
+  color: $primary-text-color-dark;
 }
