@@ -19,7 +19,7 @@ class Game {
       1: 15,
       2: 30,
       3: 40,
-      4: 'Adv'
+      4: 'Ad'
     }
 
     this.winningGames = [

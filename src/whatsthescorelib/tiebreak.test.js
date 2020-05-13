@@ -1,5 +1,5 @@
-const testGame = require('./game');
-const scoreHelper = require('./score-helper');
+import testGame from './game';
+import scoreHelper from './score-helper';
 
 afterEach(() => {
   testGame.endGame();

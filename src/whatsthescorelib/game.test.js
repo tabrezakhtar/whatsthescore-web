@@ -1,5 +1,5 @@
-const testGame = require('./game');
-const scoreHelper = require('./score-helper');
+import testGame from './game';
+import scoreHelper from './score-helper';
 
 afterEach(() => {
   testGame.endGame();
@@ -125,7 +125,7 @@ describe('deuce scoring', () => {
       scoreHelper.winPoints(testGame, 1);
       expect(testGame.getRunningScore()).toEqual({
         games: '0-0',
-        player1: 'Adv',
+        player1: 'Ad',
         player2: 40,
       });
     });
@@ -136,7 +136,7 @@ describe('deuce scoring', () => {
       scoreHelper.winPoints(testGame, 2);
       expect(testGame.getRunningScore()).toEqual({
         games: '1-0',
-        player1: 'Adv',
+        player1: 'Ad',
         player2: 40,
         gameWon: true
       });
@@ -162,7 +162,7 @@ describe('deuce scoring', () => {
       expect(testGame.getRunningScore()).toEqual({
         games: '0-0',
         player1: 40,
-        player2: 'Adv',
+        player2: 'Ad',
       });
     });
   
@@ -172,7 +172,7 @@ describe('deuce scoring', () => {
       expect(testGame.getRunningScore()).toEqual({
         games: '0-0',
         player1: 40,
-        player2: 'Adv'
+        player2: 'Ad'
       });
     });
 
