@@ -27,7 +27,7 @@ function App({matches, dispatch, history}) {
   }
 
   function reset() {
-    game.reset();
+    game.endGame();
     dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
   }
 
