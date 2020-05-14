@@ -36,6 +36,7 @@ function App({matches, dispatch, history}) {
     dispatch({type: 'ADD_MATCH', payload: game.getRunningScore()});
     game.endGame();
     history.push('/matches');
+    game.endGame();
   }
 
   async function fetchData() {
@@ -52,9 +53,13 @@ function App({matches, dispatch, history}) {
     fetchData();
   }, []);
 
+  const bigScore = (score.gameWon || score.gameLost) ?
+    <div className="big-score">0 - 0</div> :
+    <div className="big-score">{score.player1} - {score.player2}</div>
+
   return (
     <React.Fragment>
-      <div className="big-score">{score.player1} - {score.player2}</div>
+      {bigScore}
 
       <div className="controls">
         <div className="controls__lhs">

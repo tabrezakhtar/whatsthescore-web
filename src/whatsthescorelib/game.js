@@ -58,7 +58,7 @@ class Game {
       this.handleTiebreak(true);
     } else {
       this.player1++;
-      this.updateScore();
+      this.updateScore(true);
     }
   }
 
@@ -67,7 +67,7 @@ class Game {
       this.handleTiebreak(false);
     } else {
       this.player2++;
-      this.updateScore();
+      this.updateScore(false);
     }
   }
 
@@ -99,59 +99,87 @@ class Game {
     this.runningScore.push(scores);
   }
 
-  updateScore() {
+  updateScore(win) {
     this.pointsIndex++;
 
-    const p1Score = this.scoreMap[this.player1 % 5];
-    const p2Score = this.scoreMap[this.player2 % 5];
-
-    let scores = {
+    let p1Score = this.scoreMap[this.player1 % 5];
+    let p2Score = this.scoreMap[this.player2 % 5];
+      
+    const scores = {
       player1: p1Score,
       player2: p2Score
     }
 
-    //if player 1 wins point at deuce
-    if (this.player1 === score.ADV && this.player2 === score.FORTY) {
+    //if player 1 wins point at 40 and opponent is not at deuce
+    if (this.player1 > score.FORTY && this.player2 < score.FORTY && win) {
+      scores['player1']= this.scoreMap[score.FORTY];
+      scores['gameWon']= true;
+      this.reset();
+    }
+
+    //if player 1 wins point at 30 and opponent is not at deuce
+    else if (this.player1 === score.FORTY && this.player2 < score.FORTY && win) {
+      scores['player1']= this.scoreMap[score.FORTY];
+      this.player1 = 3;
+    }
+
+    //if player 1 wins point at 40 and opponent is at deuce
+    else if (this.player1 === score.ADV && this.player2 === score.FORTY && win) {
       scores['player1']= this.scoreMap[score.ADV];
+      this.player1 = 4;
+      this.player2 = 3;
+    }
+
+    //if player 1 wins point at deuce
+    else if (this.player1 === score.FORTY && this.player2 === score.FORTY && win) {
+      scores['player1']= this.scoreMap[score.ADV];
+      this.player1 = 4;
+      this.player2 = 3;
     }
 
     //if player 1 is at Advantage and wins point
-    else if (this.player1 > score.ADV && this.player2 === score.FORTY) {
+    else if (this.player1 === score.WON && win) {
       scores['player1']= this.scoreMap[score.ADV];
       scores['gameWon']= true;
       this.reset();
     }
 
     //if player 1 is at Advantage and loses point
-    else if (this.player1 === score.ADV && this.player2 === score.ADV) {
+    else if (this.player1 === score.ADV && !win) {
       scores['player1']= this.scoreMap[score.FORTY];
       scores['player2']= this.scoreMap[score.FORTY];
-    }
-
-    //if player 1 wins without getting to deuce
-    else if (this.player1 > score.FORTY && this.player1 - this.player2 >= 2) {
-      scores['player1']= this.scoreMap[score.FORTY];
-      scores['gameWon']= true;
-      this.reset();
+      this.player1 = 3;
+      this.player2 = 3;
     }
 
     //if player 2 wins point at deuce
-    else if (this.player2 === score.ADV && this.player1 === score.FORTY) {
+    else if (this.player2 === score.ADV && this.player1 === score.FORTY && !win) {
+      scores['player1']= this.scoreMap[score.FORTY];
       scores['player2']= this.scoreMap[score.ADV];
+      this.player1 = 3;
+      this.player2 = 4;
     }
 
-    //if player 2 is at Advantage and wins point
-    else if (this.player2 > score.ADV && this.player1 === score.FORTY) {
-      scores['player2']= this.scoreMap[score.ADV];
-      scores['gameLost']= true;
-      this.reset();
-    }
-
-    //if player 2 wins without getting to deuce
-    else if (this.player2 > score.FORTY && this.player2 - this.player1 >= 2) {
+    //if player 2 wins 4 points without getting to deuce
+    else if (this.player2 > score.FORTY && this.player1 < score.FORTY && !win) {
       scores['player2']= this.scoreMap[score.FORTY];
       scores['gameLost']= true;
       this.reset();
+    }
+
+    //if player 2 is at Advantage and wins point
+    else if (this.player2 > score.ADV && !win) {
+      scores['player2']= this.scoreMap[score.ADV];
+      scores['gameLost']= true;
+      this.reset();
+    }
+
+    //if player 1 is at Advantage and loses point
+    else if (this.player2 === score.ADV && win) {
+      scores['player1']= this.scoreMap[score.FORTY];
+      scores['player2']= this.scoreMap[score.FORTY];
+      this.player1 = 3;
+      this.player2 = 3;
     }
 
     this.runningScore.push(scores)

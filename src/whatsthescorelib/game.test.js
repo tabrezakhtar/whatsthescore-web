@@ -35,7 +35,8 @@ describe('player 1 scoring', () => {
   });
 
   test('when player 1 wins 3 points', () => {
-    scoreHelper.winPoints(testGame, 3);
+    scoreHelper.winPoints(testGame, 2);
+    scoreHelper.winPoints(testGame, 1);
     expect(testGame.getRunningScore()).toEqual({
       games: '0-0',
       player1: 40,
@@ -44,7 +45,8 @@ describe('player 1 scoring', () => {
   });
 
   test('when player 1 wins 4 points', () => {
-    scoreHelper.winPoints(testGame, 4);
+    scoreHelper.winPoints(testGame, 3);
+    scoreHelper.winPoints(testGame, 1);
     expect(testGame.getRunningScore()).toEqual({
       games: '1-0',
       player1: 40,
@@ -96,7 +98,8 @@ describe('player 2 scoring', () => {
   });
 
   test('when player 2 wins 4 points', () => {
-    scoreHelper.losePoints(testGame, 4);
+    scoreHelper.losePoints(testGame, 3);
+    scoreHelper.losePoints(testGame, 1);
     expect(testGame.getRunningScore()).toEqual({
       games: '0-1',
       player1: 0,
@@ -153,6 +156,19 @@ describe('deuce scoring', () => {
         player2: 40
       });
     });
+
+    test('when player 1 loses 2 points at Advantage', () => {
+      scoreHelper.winPoints(testGame, 3);
+      scoreHelper.losePoints(testGame, 3);
+      scoreHelper.winPoints(testGame, 1);
+      scoreHelper.losePoints(testGame, 1);
+      scoreHelper.losePoints(testGame, 1);
+      expect(testGame.getRunningScore()).toEqual({
+        games: '0-0',
+        player1: 40,
+        player2: 'Ad'
+      });
+    });
   });
 
   describe('player 2', () => {
@@ -168,11 +184,14 @@ describe('deuce scoring', () => {
   
     test('when player 2 wins point at Advantage', () => {
       scoreHelper.winPoints(testGame, 3);
-      scoreHelper.losePoints(testGame, 4);
+      scoreHelper.losePoints(testGame, 3);
+      scoreHelper.losePoints(testGame, 1)
+      scoreHelper.losePoints(testGame, 1);
       expect(testGame.getRunningScore()).toEqual({
-        games: '0-0',
+        games: '0-1',
         player1: 40,
-        player2: 'Ad'
+        player2: 'Ad',
+        gameLost: true
       });
     });
 
@@ -183,6 +202,18 @@ describe('deuce scoring', () => {
       expect(testGame.getRunningScore()).toEqual({
         games: '0-0',
         player1: 40,
+        player2: 40
+      });
+    });
+
+    test('when player 2 loses 2 points at Advantage', () => {
+      scoreHelper.winPoints(testGame, 3);
+      scoreHelper.losePoints(testGame, 4);
+      scoreHelper.winPoints(testGame, 1);
+      scoreHelper.winPoints(testGame, 1);
+      expect(testGame.getRunningScore()).toEqual({
+        games: '0-0',
+        player1: 'Ad',
         player2: 40
       });
     });

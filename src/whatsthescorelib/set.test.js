@@ -21,9 +21,9 @@ describe('set scoring', () => {
     });
   
     test('when player 1 wins a set to 2', () => {
-      scoreHelper.winPoints(testGame, 23);
-      scoreHelper.losePoints(testGame, 9);
-      scoreHelper.winPoints(testGame, 4);
+      scoreHelper.winPoints(testGame, 20); //5 games
+      scoreHelper.losePoints(testGame, 8); //2 games
+      scoreHelper.winPoints(testGame, 4);  //1 game
       expect(testGame.getRunningScore()).toEqual({
         sets: ['6-2'],
         games: '0-0',
@@ -35,8 +35,8 @@ describe('set scoring', () => {
     });
   
     test('when player 1 wins a set to 4', () => {
-      scoreHelper.winPoints(testGame, 23);
-      scoreHelper.losePoints(testGame, 17);
+      scoreHelper.winPoints(testGame, 20);
+      scoreHelper.losePoints(testGame, 16);
       scoreHelper.winPoints(testGame, 4);
       expect(testGame.getRunningScore()).toEqual({
         sets: ['6-4'],
@@ -80,8 +80,8 @@ describe('set scoring', () => {
     });
   
     test('when player 2 wins a set to 2', () => {
-      scoreHelper.losePoints(testGame, 23);
-      scoreHelper.winPoints(testGame, 9);
+      scoreHelper.losePoints(testGame, 20);
+      scoreHelper.winPoints(testGame, 8);
       scoreHelper.losePoints(testGame, 4);
       expect(testGame.getRunningScore()).toEqual({
         sets: ['2-6'],
@@ -94,8 +94,8 @@ describe('set scoring', () => {
     });
   
     test('when player 2 wins a set to 4', () => {
-      scoreHelper.losePoints(testGame, 23);
-      scoreHelper.winPoints(testGame, 17);
+      scoreHelper.losePoints(testGame, 20);
+      scoreHelper.winPoints(testGame, 16);
       scoreHelper.losePoints(testGame, 4)
       expect(testGame.getRunningScore()).toEqual({
         sets: ['4-6'],
@@ -124,8 +124,8 @@ describe('set scoring', () => {
 
   describe('winning set', () => {
     test("when set is won 6-4 and first point won of 2nd set", () => {
-      scoreHelper.winPoints(testGame, 23);
-      scoreHelper.losePoints(testGame, 17);
+      scoreHelper.winPoints(testGame, 20);
+      scoreHelper.losePoints(testGame, 16);
       scoreHelper.winPoints(testGame, 4);
       scoreHelper.winPoints(testGame, 1);
 
@@ -138,8 +138,8 @@ describe('set scoring', () => {
     });
 
     test("when set is won 6-4 and first game is won", () => {
-      scoreHelper.winPoints(testGame, 23);
-      scoreHelper.losePoints(testGame, 17);
+      scoreHelper.winPoints(testGame, 20);
+      scoreHelper.losePoints(testGame, 16);
       scoreHelper.winPoints(testGame, 8);
 
       expect(testGame.getRunningScore()).toEqual({
@@ -152,8 +152,8 @@ describe('set scoring', () => {
     });
 
     test("when set is won 6-4 and and lost on a tiebreak", () => {
-      scoreHelper.winPoints(testGame, 23);
-      scoreHelper.losePoints(testGame, 17);
+      scoreHelper.winPoints(testGame, 20);
+      scoreHelper.losePoints(testGame, 16);
       scoreHelper.winPoints(testGame, 4);
 
       scoreHelper.winPoints(testGame, 20);
@@ -174,8 +174,8 @@ describe('set scoring', () => {
     });
 
     test("when set is won 6-4 and and lost on a tiebreak and won 6-2", () => {
-      scoreHelper.winPoints(testGame, 23);
-      scoreHelper.losePoints(testGame, 17);
+      scoreHelper.winPoints(testGame, 20);
+      scoreHelper.losePoints(testGame, 16);
       scoreHelper.winPoints(testGame, 4);
 
       scoreHelper.winPoints(testGame, 20);
@@ -184,8 +184,8 @@ describe('set scoring', () => {
       scoreHelper.losePoints(testGame, 4);
       scoreHelper.losePoints(testGame, 7);
 
-      scoreHelper.winPoints(testGame, 23);
-      scoreHelper.losePoints(testGame, 9);
+      scoreHelper.winPoints(testGame, 20);
+      scoreHelper.losePoints(testGame, 8);
       scoreHelper.winPoints(testGame, 4);
 
       expect(testGame.getRunningScore()).toEqual({
@@ -199,8 +199,8 @@ describe('set scoring', () => {
     });
 
     test("when a set is won and lost, then last point is undone", () => {
-      scoreHelper.winPoints(testGame, 23);
-      scoreHelper.losePoints(testGame, 17);
+      scoreHelper.winPoints(testGame, 20);
+      scoreHelper.losePoints(testGame, 16);
       scoreHelper.winPoints(testGame, 4);
 
       scoreHelper.winPoints(testGame, 20);
