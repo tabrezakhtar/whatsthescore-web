@@ -36,7 +36,6 @@ function App({matches, dispatch, history}) {
     dispatch({type: 'ADD_MATCH', payload: game.getRunningScore()});
     game.endGame();
     history.push('/matches');
-    game.endGame();
   }
 
   async function fetchData() {
@@ -50,7 +49,8 @@ function App({matches, dispatch, history}) {
   }
 
   useEffect(() => {
-    fetchData();
+    //fetchData();
+    game.endGame();
   }, []);
 
   const bigScore = (score.gameWon || score.gameLost) ?

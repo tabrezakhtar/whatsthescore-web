@@ -67,6 +67,35 @@ describe('player 1 scoring', () => {
       gameWon: true
     });
   });
+
+  test('when player 1 wins 3 points in a row when player 2 is at 40', () => {
+    scoreHelper.losePoints(testGame, 3);
+    scoreHelper.winPoints(testGame, 1);
+    scoreHelper.winPoints(testGame, 1);
+    scoreHelper.winPoints(testGame, 1);
+
+    expect(testGame.getRunningScore()).toEqual({
+      games: '0-0',
+      player1: 40,
+      player2: 40
+    });
+  });
+
+  test('when player 1 comes back and wins game when player 2 is at 40', () => {
+    scoreHelper.losePoints(testGame, 3);
+    scoreHelper.winPoints(testGame, 1);
+    scoreHelper.winPoints(testGame, 1);
+    scoreHelper.winPoints(testGame, 1);
+    scoreHelper.winPoints(testGame, 1);
+    scoreHelper.winPoints(testGame, 1);
+
+    expect(testGame.getRunningScore()).toEqual({
+      games: '1-0',
+      player1: 'Ad',
+      player2: 40,
+      gameWon: true
+    });
+  });
 });
 
 describe('player 2 scoring', () => {

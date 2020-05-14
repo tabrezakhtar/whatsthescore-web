@@ -132,9 +132,7 @@ class Game {
 
     //if player 1 wins point at deuce
     else if (this.player1 === score.FORTY && this.player2 === score.FORTY && win) {
-      scores['player1']= this.scoreMap[score.ADV];
-      this.player1 = 4;
-      this.player2 = 3;
+      scores['player1']= this.scoreMap[score.FORTY];
     }
 
     //if player 1 is at Advantage and wins point
