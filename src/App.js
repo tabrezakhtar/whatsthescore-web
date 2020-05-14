@@ -51,6 +51,7 @@ function App({matches, dispatch, history}) {
   useEffect(() => {
     //fetchData();
     game.endGame();
+    dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
   }, []);
 
   const bigScore = (score.gameWon || score.gameLost) ?
