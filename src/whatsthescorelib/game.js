@@ -49,8 +49,21 @@ class Game {
   }
 
   undo() {
+    if (this.runningScore.length === 1) {
+      this.pointsIndex = 0;
+      this.player1 = 0;
+      this.player2 = 0;
+      return {
+        player1: 0,
+        player2: 0
+      }
+    }
+
     this.pointsIndex--;
     this.runningScore.pop();
+
+    this.player1 = this.runningScore[this.runningScore.length - 1].player1;
+    this.player1 = this.runningScore[this.runningScore.length - 1].player2;
   }
 
   winPoint() {
