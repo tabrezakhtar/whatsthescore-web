@@ -32,8 +32,8 @@ function App({matches, dispatch, history}) {
   }
 
   function endMatch() {
-    dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
     dispatch({type: 'ADD_MATCH', payload: game.getRunningScore()});
+    dispatch({type: 'FINISH_MATCH'});
     game.endGame();
     history.push('/matches');
   }
@@ -50,8 +50,8 @@ function App({matches, dispatch, history}) {
 
   useEffect(() => {
     //fetchData();
-    game.endGame();
-    dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
+    //game.endGame();
+    //dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
   }, []);
 
   const bigScore = (score.gameWon || score.gameLost) ?

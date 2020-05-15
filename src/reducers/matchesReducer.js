@@ -1,9 +1,11 @@
 import deepFreeze from 'deep-freeze';
-import game from '../whatsthescorelib/game';
 
 export const initialState = {
   completedMatches: [],
-  runningScore: game.getRunningScore()
+  runningScore: {
+    player1: 0,
+    player2: 0
+  }
 }
 
 export default function postReducer(state = initialState, action) {
@@ -20,6 +22,14 @@ export default function postReducer(state = initialState, action) {
     case 'UPDATE_RUNNING_SCORE':
       return {
         ...state, runningScore: action.payload
+      }
+    case 'FINISH_MATCH':
+      return {
+        ...state,
+        runningScore: {
+          player1: 0,
+          player2: 0
+        }
       }
     default:
       return state
