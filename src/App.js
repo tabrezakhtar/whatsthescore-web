@@ -52,6 +52,8 @@ function App({matches, dispatch, history}) {
     //fetchData();
     //game.endGame();
     //dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
+    debugger;
+    dispatch({type: 'START_MATCH'});
   }, []);
 
   const bigScore = (score.gameWon || score.gameLost) ?

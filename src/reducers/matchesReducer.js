@@ -14,6 +14,12 @@ export default function postReducer(state = initialState, action) {
   switch (action.type) {
     case 'GET_MATCHES':
       return { ...state }
+    case 'START_MATCH':
+      debugger;
+      return { 
+        ...state,
+        runningScore: { ...state.runningScore, startTime: Date.now()}
+      }
     case 'ADD_MATCH':
       return { 
         ...state,
