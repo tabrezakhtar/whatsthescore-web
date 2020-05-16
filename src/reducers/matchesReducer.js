@@ -5,7 +5,8 @@ export const initialState = {
   runningScore: {
     player1: 0,
     player2: 0
-  }
+  },
+  startTime: null
 }
 
 export default function postReducer(state = initialState, action) {
@@ -15,15 +16,14 @@ export default function postReducer(state = initialState, action) {
     case 'GET_MATCHES':
       return { ...state }
     case 'START_MATCH':
-      debugger;
       return { 
         ...state,
-        runningScore: { ...state.runningScore, startTime: Date.now()}
+        startTime: Date.now()
       }
     case 'ADD_MATCH':
       return { 
         ...state,
-        completedMatches: [...state.completedMatches, action.payload]
+        completedMatches: [...state.completedMatches, { ...action.payload, endTime: Date.now(), startTime: state.startTime}]
       }
     case 'UPDATE_RUNNING_SCORE':
       return {
@@ -35,7 +35,8 @@ export default function postReducer(state = initialState, action) {
         runningScore: {
           player1: 0,
           player2: 0
-        }
+        },
+        startTime: null
       }
     default:
       return state
