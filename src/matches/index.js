@@ -12,7 +12,13 @@ function Matches({matches}) {
       {message}
       <div className="scoreContainer">
         {
-          matches.completedMatches.map(score => <ScoreBoard score={score} />)
+          matches.completedMatches.map(score => {
+            return <div className="scoreboard-border">
+              <div>{new Date(score.startTime).toDateString()}</div>
+              <div>{new Date(score.startTime).toLocaleTimeString()} to {new Date(score.endTime).toLocaleTimeString()}</div>
+              <ScoreBoard score={score} />
+            </div>
+          })
         }
       </div>
     </div>

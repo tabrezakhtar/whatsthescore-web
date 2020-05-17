@@ -6,9 +6,10 @@
 .scoreContainer {
   color: $primary-color-light;
   justify-content: left;
+  display: inline-flex;
+  flex-direction: column;
 
   .scoreboard {
     justify-content: left;
-    padding-bottom: 2rem;
   }
 }

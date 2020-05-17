@@ -3,10 +3,19 @@
   flex: 1;
   justify-content: center;
   font-size: 4rem;
+  padding-top: 1rem;
 
   @media (max-width: $small-1) {
     font-size: 1.7rem;
   }
+}
+
+.scoreboard-border {
+  background-color: $primary-color-dark;
+  display: inline-flex;
+  flex-direction: column;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .big-score {
