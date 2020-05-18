@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import game from './whatsthescorelib/game';
 import ScoreBoard from './scoreboard';
+import Clock from './clock';
 
 function App({matches, dispatch, history}) {
   const score = matches.runningScore;
@@ -77,6 +78,7 @@ function App({matches, dispatch, history}) {
           <button className="small-button" onClick={undoPoint}>Undo Point</button>
           <button className="small-button" onClick={reset}>Reset</button>
           <button className="small-button" onClick={endMatch}>Finish match</button>
+          <Clock />
         </div>
       </div>
 
