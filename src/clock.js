@@ -1,26 +1,25 @@
 import React, {useEffect, useState} from "react";
+import moment from 'moment';
 
 function Clock() {
-  debugger;
-  const [date, setDate] = useState(new Date());
+  const [time, setTime] = useState(moment().startOf("day"));
 
   useEffect(() => {
     let timerId = setInterval(
-      () => tick(),
+      () => {
+        const updatedTime = time.clone().add(1, 'second');
+        setTime(updatedTime);
+      },
       1000
     );
 
     return function cleanup() {
       clearInterval(timerId);
     };
-  });
-
-  function tick() {
-    setDate(new Date());
-  }
+  }, [time]);
 
   return (
-    <div>{date.toLocaleTimeString()}</div>
+    <div>{time.format('HH:mm:ss')}</div>
   )
 }
 
