@@ -9,7 +9,7 @@ export default function postReducer(state = initialState, action) {
   deepFreeze(initialState);
 
   switch (action.type) {
-    case 'RESET':
+    case 'RESET_STOPWATCH':
       return initialState;
     case 'UPDATE_STOPWATCH':
       return { 

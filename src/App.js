@@ -35,6 +35,7 @@ function App({matches, stopWatch, dispatch, history}) {
   function endMatch() {
     dispatch({type: 'ADD_MATCH', payload: game.getRunningScore()});
     dispatch({type: 'FINISH_MATCH'});
+    dispatch({type: 'RESET_STOPWATCH'});
     game.endGame();
     history.push('/matches');
   }
