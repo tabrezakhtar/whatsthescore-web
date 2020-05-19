@@ -13,8 +13,6 @@ export default function postReducer(state = initialState, action) {
   deepFreeze(initialState);
 
   switch (action.type) {
-    case 'GET_MATCHES':
-      return { ...state }
     case 'START_MATCH':
       return { 
         ...state,

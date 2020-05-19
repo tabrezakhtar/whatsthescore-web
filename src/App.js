@@ -1,11 +1,11 @@
-import React, {useEffect} from "react";
+import React, { useEffect } from "react";
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import game from './whatsthescorelib/game';
 import ScoreBoard from './scoreboard';
 import Clock from './clock';
 
-function App({matches, dispatch, history}) {
+function App({matches, stopWatch, dispatch, history}) {
   const score = matches.runningScore;
   let isMatchDone = '';
   if (score.sets && score.sets.length > 4) {
@@ -49,6 +49,10 @@ function App({matches, dispatch, history}) {
     //   .catch(err => setErrors(err));
   }
 
+  function saveTime(time) {
+    dispatch({type: 'UPDATE_STOPWATCH', payload: time});
+  }
+
   useEffect(() => {
     //fetchData();
     //game.endGame();
@@ -62,6 +66,7 @@ function App({matches, dispatch, history}) {
 
   return (
     <React.Fragment>
+      <Clock startTime={stopWatch.stopWatch} saveTime={saveTime}/>
       {bigScore}
 
       <div className="controls">
@@ -78,7 +83,6 @@ function App({matches, dispatch, history}) {
           <button className="small-button" onClick={undoPoint}>Undo Point</button>
           <button className="small-button" onClick={reset}>Reset</button>
           <button className="small-button" onClick={endMatch}>Finish match</button>
-          <Clock />
         </div>
       </div>
 
@@ -90,7 +94,8 @@ function App({matches, dispatch, history}) {
 };
 
 const mapStateToProps = state => ({
-  matches: state.matches
+  matches: state.matches,
+  stopWatch: state.stopWatch
 })
 
 export default withRouter(connect(mapStateToProps)(App))

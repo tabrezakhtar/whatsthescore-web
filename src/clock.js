@@ -1,14 +1,13 @@
 import React, {useEffect, useState} from "react";
-import moment from 'moment';
 
-function Clock() {
-  const [time, setTime] = useState(moment().startOf("day"));
-
+function Clock({startTime, saveTime}) {
+  const [time, setTime] = useState(startTime);
   useEffect(() => {
     let timerId = setInterval(
       () => {
         const updatedTime = time.clone().add(1, 'second');
         setTime(updatedTime);
+        saveTime(updatedTime);
       },
       1000
     );
@@ -16,10 +15,10 @@ function Clock() {
     return function cleanup() {
       clearInterval(timerId);
     };
-  }, [time]);
+  });
 
   return (
-    <div>{time.format('HH:mm:ss')}</div>
+    <div className="clock">{time.format('HH:mm:ss')}</div>
   )
 }
 
