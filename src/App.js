@@ -40,24 +40,11 @@ function App({matches, stopWatch, dispatch, history}) {
     history.push('/matches');
   }
 
-  async function fetchData() {
-    //const response = await fetch("http://api.tvmaze.com/schedule/full");
-    //const tvStuff = await response.json();
-    //debugger;
-    // res
-    //   .json()
-    //   .then(res => setPlanets(res))
-    //   .catch(err => setErrors(err));
-  }
-
   function saveTime(time) {
     dispatch({type: 'UPDATE_STOPWATCH', payload: time});
   }
 
   useEffect(() => {
-    //fetchData();
-    //game.endGame();
-    //dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
     dispatch({type: 'START_MATCH'});
   }, []);
 
@@ -67,7 +54,7 @@ function App({matches, stopWatch, dispatch, history}) {
 
   return (
     <React.Fragment>
-      <Clock startTime={stopWatch.stopWatch} saveTime={saveTime}/>
+      <Clock startTime={stopWatch.stopWatch} saveTime={saveTime} run={true}/>
       {bigScore}
 
       <div className="controls">
