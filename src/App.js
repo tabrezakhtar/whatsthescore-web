@@ -6,6 +6,7 @@ import ScoreBoard from './scoreboard';
 import Clock from './clock';
 
 function App({matches, stopWatch, dispatch, history}) {
+
   const score = matches.runningScore;
   let isMatchDone = '';
   if (score.sets && score.sets.length > 4) {
@@ -44,17 +45,30 @@ function App({matches, stopWatch, dispatch, history}) {
     dispatch({type: 'UPDATE_STOPWATCH', payload: time});
   }
 
-  useEffect(() => {
+  // useEffect(() => {
+  //   dispatch({type: 'START_MATCH'});
+  // }, []);
+
+  function startMatch() {
     dispatch({type: 'START_MATCH'});
-  }, []);
+  }
 
   const bigScore = (score.gameWon || score.gameLost) ?
     <div className="big-score">0 - 0</div> :
     <div className="big-score">{score.player1} - {score.player2}</div>
 
+  const middleSection = matches.startTime ?
+    <React.Fragment>
+      <button disabled={isMatchDone} className="big-button" onClick={losePoint}>-</button>
+      <button disabled={isMatchDone} className="big-button" onClick={winPoint}>+</button>
+    </React.Fragment> :
+    <button className="big-button button-start" onClick={startMatch}>Start</button>
+
+  const hideRhs = matches.startTime ? '' : 'hide';
+
   return (
     <React.Fragment>
-      <Clock startTime={stopWatch.stopWatch} saveTime={saveTime} run={true}/>
+      <Clock startTime={stopWatch.stopWatch} saveTime={saveTime} run={matches.startTime}/>
       {bigScore}
 
       <div className="controls">
@@ -63,11 +77,10 @@ function App({matches, stopWatch, dispatch, history}) {
         </div>
         
         <div className="controls__middle">
-          <button disabled={isMatchDone} className="big-button" onClick={losePoint}>-</button>
-          <button disabled={isMatchDone} className="big-button" onClick={winPoint}>+</button>
+          {middleSection}
         </div>
 
-        <div className="controls__rhs">
+        <div className={`controls__rhs ${hideRhs}`}>
           <button className="small-button" onClick={undoPoint}>Undo Point</button>
           <button className="small-button" onClick={reset}>Reset</button>
           <button className="small-button" onClick={endMatch}>Finish match</button>
