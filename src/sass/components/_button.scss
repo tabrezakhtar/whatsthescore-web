@@ -25,15 +25,21 @@
     width: 10rem;
   }
 
+  @media (max-width: $small-4) {
+    font-size: 8rem;
+    width: 8rem;
+  }
+
   @media (max-width: $small-5) {
     font-size: 7rem;
     width: 7rem;
   }
-}
 
-.button-start {
-  width: 28rem;
-  height: 14rem;
+  &__start {
+    font-size: 7rem;
+    width: 20rem;
+    height: 10rem;
+  }
 }
 
 .small-button {

@@ -58,7 +58,7 @@ function App({matches, stopWatch, dispatch, history}) {
       <button disabled={isMatchDone} className="big-button" onClick={losePoint}>-</button>
       <button disabled={isMatchDone} className="big-button" onClick={winPoint}>+</button>
     </React.Fragment> :
-    <button className="big-button button-start" onClick={startMatch}>Start</button>
+    <button className="big-button big-button__start" onClick={startMatch}>Start</button>
 
   const hideRhs = matches.startTime ? '' : 'hide';
 
