@@ -14,7 +14,8 @@ function About() {
       &nbsp;from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a></p>
       <p>Fonts:</p>
       <p><a href="https://www.dafont.com/the-led-display-st.font">The Led Display St</a></p>
-      <p><a href="https://fonts.google.com/specimen/Roboto">Roboto</a></p>
+      {/* <p><a href="https://fonts.google.com/specimen/Roboto">Roboto</a></p> */}
+      <p><a href="https://fonts.google.com/specimen/Inconsolata">Incolsolata</a></p>
     </div>
   )
 }

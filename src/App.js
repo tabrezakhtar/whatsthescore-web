@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import game from './whatsthescorelib/game';
@@ -44,10 +44,6 @@ function App({matches, stopWatch, dispatch, history}) {
   function saveTime(time) {
     dispatch({type: 'UPDATE_STOPWATCH', payload: time});
   }
-
-  // useEffect(() => {
-  //   dispatch({type: 'START_MATCH'});
-  // }, []);
 
   function startMatch() {
     dispatch({type: 'START_MATCH'});
