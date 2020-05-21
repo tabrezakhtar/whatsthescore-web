@@ -15,6 +15,7 @@ function App({matches, stopWatch, dispatch, history}) {
 
   function winPoint() {
     game.winPoint();
+    //todo - move these to actions
     dispatch({type: 'UPDATE_RUNNING_SCORE', payload: game.getRunningScore()});
   }
 
