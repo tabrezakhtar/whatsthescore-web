@@ -15,7 +15,6 @@ function About() {
       <p>Fonts:</p>
       <p><a href="https://www.dafont.com/the-led-display-st.font">The Led Display St</a></p>
       <p><a href="https://fonts.google.com/specimen/Roboto">Roboto</a></p>
-      {/* <p><a href="https://fonts.google.com/specimen/Inconsolata">Inconsolata</a></p> */}
     </div>
   )
 }
