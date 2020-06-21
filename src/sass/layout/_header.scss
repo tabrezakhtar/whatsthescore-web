@@ -8,8 +8,8 @@
   font-size: 2rem;
   font-weight: bold;
 
-  @media (max-width: $small-3) {
-    display: block;
+  @media (max-width: $medium-4) {
+    //display: block;
   }
 
   &__logo {
@@ -39,9 +39,10 @@
     display: flex;
     align-items: stretch;
 
-    @media (max-width: $small-3) {
+    @media (max-width: $medium-4) {
       background-color: $primary-color-dark;
       display: block;
+      width: 100%;
     }
 
     .menu__item {
@@ -70,13 +71,12 @@
     &-active {
       background-color: $accent-color;
     }
+  }
 
-    & > * {
-      //padding: 1rem;
-    }
-
-    @media (max-width: 550px) {
-      // display: none;
+  .hamburger {
+    display: none;
+    @media (max-width: $medium-4) {
+      display: block;
     }
   }
 }
