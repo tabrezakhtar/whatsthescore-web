@@ -10,6 +10,8 @@ import './sass/main.scss';
 import App from './App';
 import Matches from './matches';
 import About from './about';
+import Menu from './menu';
+import Hamburger from './menu/hamburger.js';
 
 const store = createStore(
   rootReducer
@@ -23,18 +25,8 @@ ReactDOM.render(
           <NavLink to='/'><img src="/ball.png" alt="Logo" className="header__logo"/><span>whatsthescore</span></NavLink>
         </div>
 
-        <button class="hamburger" type="button">
-          <span class="hamburger-box">
-          <span class="hamburger-inner"></span>
-          </span>
-        </button>
-        
-        <ul className="header__menu">
-          <li className="menu__item"><NavLink exact activeClassName="header__menu-active" to="/">Home</NavLink></li>
-          <li className="menu__item"><NavLink exact activeClassName="header__menu-active" to="/matches">Matches</NavLink></li>
-          <li className="menu__item"><NavLink exact activeClassName="header__menu-active"to="/about">About</NavLink></li>
-        </ul>
-
+        <Hamburger />
+        <Menu />
       </header>
 
       <div className="main">

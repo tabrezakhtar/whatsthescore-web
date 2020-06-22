@@ -41,8 +41,12 @@
 
     @media (max-width: $medium-4) {
       background-color: $primary-color-dark;
-      display: block;
+      display: none;
       width: 100%;
+    }
+
+    .show {
+      display: block;
     }
 
     .menu__item {
