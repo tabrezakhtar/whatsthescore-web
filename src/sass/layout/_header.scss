@@ -45,8 +45,10 @@
       width: 100%;
     }
 
-    .show {
-      display: block;
+    @media (min-width: $medium-4) {
+//      list-style: none;
+      display: flex !important;
+//      align-items: stretch;
     }
 
     .menu__item {
@@ -83,4 +85,8 @@
       display: block;
     }
   }
+}
+
+.showMenu {
+  display: block;
 }
