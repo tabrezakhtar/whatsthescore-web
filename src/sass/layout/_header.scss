@@ -8,10 +8,6 @@
   font-size: 2rem;
   font-weight: bold;
 
-  @media (max-width: $medium-4) {
-    //display: block;
-  }
-
   &__logo {
     padding: 1rem 1rem;
     width: 2rem;
@@ -46,15 +42,7 @@
     }
 
     @media (min-width: $medium-4) {
-//      list-style: none;
       display: flex !important;
-//      align-items: stretch;
-    }
-
-    .menu__item {
-      // &:hover {
-      //   background-color: $accent-color;
-      // }
     }
 
     .menu__item a {
