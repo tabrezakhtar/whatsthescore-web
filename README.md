@@ -1,6 +1,6 @@
-# Guitar Explorer
+# whatsthescore
 
-<img src="https://gitlab.com/tabrezakhtar/guitar-db/-/raw/master/client/public/guitar-db.png" alt="Image of tennis app" width="600px"/>
+<img src="https://gitlab.com/tabrezakhtar/whatsthescore-web/-/raw/master/public/whatsthescore.png" alt="Image of tennis app" height="400px"/>
 
 A simple score keeper app for forgetful tennis players!  Built with React and Sass.
 
