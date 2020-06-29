@@ -29,4 +29,5 @@ const mapStateToProps = state => ({
   matches: state.matches
 })
 
+export const MatchesRaw = Matches;
 export default connect(mapStateToProps)(Matches)
