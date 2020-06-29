@@ -18,5 +18,5 @@ const mapStateToProps = state => ({
   selected: state.selected
 })
 
+export const MenuRaw = Menu;
 export default connect(mapStateToProps)(Menu)
-

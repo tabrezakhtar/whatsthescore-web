@@ -27,4 +27,5 @@ const mapDispatchToProps = dispatch => {
   }
 }
 
+export const HamburgerRaw = Hamburger;
 export default connect(mapStateToProps, mapDispatchToProps)(Hamburger)
