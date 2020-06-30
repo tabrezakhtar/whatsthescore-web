@@ -4,7 +4,7 @@ export const initialState = {
   selected: false
 }
 
-export default function postReducer(state = initialState, action) {
+export default function menuReducer(state = initialState, action) {
   deepFreeze(initialState);
 
   switch (action.type) {

@@ -9,7 +9,7 @@ export const initialState = {
   startTime: null
 }
 
-export default function postReducer(state = initialState, action) {
+export default function matchesReducer(state = initialState, action) {
   deepFreeze(initialState);
 
   switch (action.type) {

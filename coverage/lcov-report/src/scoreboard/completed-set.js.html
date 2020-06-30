@@ -22,30 +22,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/14</span>
+                <span class='fraction'>14/14</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">75% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/4</span>
+                <span class='fraction'>3/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/1</span>
+                <span class='fraction'>1/1</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/14</span>
+                <span class='fraction'>14/14</span>
             </div>
         
             
@@ -54,7 +54,7 @@
             Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
         </p>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -93,25 +93,25 @@
 <a name='L35'></a><a href='#L35'>35</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -126,26 +126,26 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from 'react';
 &nbsp;
-function <span class="fstat-no" title="function not covered" >CompletedSet(</span>{set}) {
-  const isTiebreak = <span class="cstat-no" title="statement not covered" >set.split(' ').length &gt; 1;</span>
-  let p1Score = <span class="cstat-no" title="statement not covered" >0;</span>
-  let p2Score = <span class="cstat-no" title="statement not covered" >0;</span>
-  let p1TbScore = <span class="cstat-no" title="statement not covered" >null;</span>
-  let p2TbScore = <span class="cstat-no" title="statement not covered" >null;</span>
+function CompletedSet({set}) {
+  const isTiebreak = set.split(' ').length &gt; 1;
+  let p1Score = 0;
+  let p2Score = 0;
+  let p1TbScore = null;
+  let p2TbScore = null;
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  if (set) {</span>
-    const games = <span class="cstat-no" title="statement not covered" >set.split(' ');</span>
-<span class="cstat-no" title="statement not covered" >    p1Score = games[0].split('-')[0];</span>
-<span class="cstat-no" title="statement not covered" >    p2Score = games[0].split('-')[1];</span>
+  <span class="missing-if-branch" title="else path not taken" >E</span>if (set) {
+    const games = set.split(' ');
+    p1Score = games[0].split('-')[0];
+    p2Score = games[0].split('-')[1];
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    if (isTiebreak) {</span>
-      const tiebreakScore = <span class="cstat-no" title="statement not covered" >set.split(' ')[1].replace('(','').replace(')','');</span>
-<span class="cstat-no" title="statement not covered" >      p1TbScore = tiebreakScore.split('-')[0];</span>
-<span class="cstat-no" title="statement not covered" >      p2TbScore = tiebreakScore.split('-')[1];</span>
+    if (isTiebreak) {
+      const tiebreakScore = set.split(' ')[1].replace('(','').replace(')','');
+      p1TbScore = tiebreakScore.split('-')[0];
+      p2TbScore = tiebreakScore.split('-')[1];
     }
   }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  return (</span>
+  return (
     &lt;div className="set set-completed"&gt;
       &lt;div&gt;
         {p1Score} &lt;span&gt;{p1TbScore}&lt;/span&gt;
@@ -165,7 +165,7 @@ export default CompletedSet;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank">istanbul</a>
-                at Tue Jun 30 2020 18:08:15 GMT+0100 (British Summer Time)
+                at Tue Jun 30 2020 18:33:09 GMT+0100 (British Summer Time)
             </div>
         </div>
         <script src="../../prettify.js"></script>

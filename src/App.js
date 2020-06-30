@@ -97,5 +97,6 @@ const mapStateToProps = state => ({
   stopWatch: state.stopWatch
 })
 
+export const AppRaw = App;
 export default withRouter(connect(mapStateToProps)(App))
 
