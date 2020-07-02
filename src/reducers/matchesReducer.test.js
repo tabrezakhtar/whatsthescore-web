@@ -4,20 +4,20 @@ let initialState = null;
 
 const dateBackup = Date.now;
 
-beforeAll(() => {
+beforeEach(() => {
   global.Date.now = jest.fn(() => 'test date');
 
   initialState = {
     completedMatches: [],
     runningScore: {
       player1: 0,
-      player2: 0,
+      player2: 0
     },
     startTime: null,
   };
 })
 
-afterAll(() => {
+afterEach(() => {
   global.Date.now = dateBackup;
 })
 
@@ -31,7 +31,7 @@ describe('matches reducer', () => {
       completedMatches: [],
       runningScore: {
         player1: 0,
-        player2: 0,
+        player2: 0
       },
       startTime: 'test date'
     };
@@ -47,16 +47,50 @@ describe('matches reducer', () => {
     initialState.startTime = 'test start time';
 
     const newState = {
-      completedMatches: [{score: '6-4', startTime: 'test start time', endTime: 'test date'}],
+      completedMatches: [{player1: 6, player2: 4, startTime: 'test start time', endTime: 'test date'}],
       runningScore: {
         player1: 0,
-        player2: 0,
+        player2: 0
       },
       startTime: 'test start time'
     };
 
     const startAction = {
-      type: 'ADD_MATCH', payload: {score: '6-4'}
+      type: 'ADD_MATCH', payload: {player1: 6, player2: 4}
+    };
+
+    expect(matchesReducer(initialState, startAction)).toEqual(newState);
+  });
+
+  it('should update the running score', () => {
+    const newState = {
+      completedMatches: [],
+      runningScore: {
+        player1: 6,
+        player2: 4
+      },
+      startTime: null
+    };
+
+    const startAction = {
+      type: 'UPDATE_RUNNING_SCORE', payload: {player1: 6, player2: 4}
+    };
+
+    expect(matchesReducer(initialState, startAction)).toEqual(newState);
+  });
+
+  it('should reset the state when match is finished', () => {
+    const newState = {
+      completedMatches: [],
+      runningScore: {
+        player1: 0,
+        player2: 0
+      },
+      startTime: null
+    };
+
+    const startAction = {
+      type: 'FINISH_MATCH'
     };
 
     expect(matchesReducer(initialState, startAction)).toEqual(newState);
