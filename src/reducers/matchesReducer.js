@@ -14,11 +14,6 @@ export default function matchesReducer(state = initialState, action) {
 
   switch (action.type) {
     case 'START_MATCH':
-      const result = { 
-        ...state,
-        startTime: Date.now()
-      }
-      
       return { 
         ...state,
         startTime: Date.now()
