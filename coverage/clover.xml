@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1593698675926" clover="3.2.0">
-  <project timestamp="1593698675927" name="All files">
-    <metrics statements="277" coveredstatements="186" conditionals="160" coveredconditionals="106" methods="75" coveredmethods="40" elements="512" coveredelements="332" complexity="0" loc="277" ncloc="277" packages="7" files="19" classes="19"/>
+<coverage generated="1593698819348" clover="3.2.0">
+  <project timestamp="1593698819349" name="All files">
+    <metrics statements="277" coveredstatements="187" conditionals="160" coveredconditionals="107" methods="75" coveredmethods="40" elements="512" coveredelements="334" complexity="0" loc="277" ncloc="277" packages="7" files="19" classes="19"/>
     <package name="src">
       <metrics statements="79" coveredstatements="2" conditionals="46" coveredconditionals="0" methods="29" coveredmethods="0"/>
       <file name="App.js" path="/Users/tabrezakhtar/Work/whatsthescore-web/src/App.js">
@@ -138,20 +138,20 @@
       </file>
     </package>
     <package name="src.reducers">
-      <metrics statements="20" coveredstatements="12" conditionals="13" coveredconditionals="8" methods="3" coveredmethods="2"/>
+      <metrics statements="20" coveredstatements="13" conditionals="13" coveredconditionals="9" methods="3" coveredmethods="2"/>
       <file name="index.js" path="/Users/tabrezakhtar/Work/whatsthescore-web/src/reducers/index.js">
         <metrics statements="1" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
         <line num="7" count="0" type="stmt"/>
       </file>
       <file name="matchesReducer.js" path="/Users/tabrezakhtar/Work/whatsthescore-web/src/reducers/matchesReducer.js">
-        <metrics statements="8" coveredstatements="7" conditionals="6" coveredconditionals="5" methods="1" coveredmethods="1"/>
+        <metrics statements="8" coveredstatements="8" conditionals="6" coveredconditionals="6" methods="1" coveredmethods="1"/>
         <line num="3" count="1" type="stmt"/>
-        <line num="13" count="4" type="stmt"/>
-        <line num="15" count="4" type="cond" truecount="4" falsecount="1"/>
+        <line num="13" count="5" type="stmt"/>
+        <line num="15" count="5" type="cond" truecount="5" falsecount="0"/>
         <line num="17" count="1" type="stmt"/>
         <line num="22" count="1" type="stmt"/>
         <line num="27" count="1" type="stmt"/>
-        <line num="31" count="0" type="stmt"/>
+        <line num="31" count="1" type="stmt"/>
         <line num="40" count="1" type="stmt"/>
       </file>
       <file name="menuReducer.js" path="/Users/tabrezakhtar/Work/whatsthescore-web/src/reducers/menuReducer.js">
