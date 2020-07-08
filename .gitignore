@@ -1,6 +1,7 @@
 .idea/
 .vscode/
 node_modules/
+coverage/
 build
 .DS_Store
 *.tgz
@@ -13,4 +14,3 @@ yarn-error.log*
 /.changelog
 .npm/
 yarn.lock
-coverage/
