@@ -3,8 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@testing-library/jest-dom": "^4.2.4",
-    "@testing-library/react": "^9.5.0",
     "@testing-library/user-event": "^7.2.1",
     "deep-freeze": "0.0.1",
     "enzyme": "^3.11.0",
@@ -15,16 +13,14 @@
     "react-dom": "^16.13.1",
     "react-redux": "^7.2.0",
     "react-router-dom": "^5.1.2",
-    "react-scripts": "3.4.1",
-    "react-test-renderer": "^16.13.1",
     "redux": "^4.0.5"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test a",
-    "coverage": "npm test -- --coverage",
-    "eject": "react-scripts eject"
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "coverage": "vitest run --coverage"
   },
   "eslintConfig": {
     "extends": "react-app"
@@ -41,8 +37,16 @@
       "last 1 safari version"
     ]
   },
+  "homepage": ".",
   "devDependencies": {
-    "node-sass": "^4.14.1"
-  },
-  "homepage": "."
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^12.1.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
+    "react-test-renderer": "^16.14.0",
+    "sass": "^1.109.0",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
 }

@@ -1,6 +1,5 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import * as serviceWorker from './serviceWorker';
 import { BrowserRouter, NavLink, Switch, Route } from 'react-router-dom'
 import { createStore } from 'redux'
 import { Provider } from 'react-redux'
@@ -11,7 +10,7 @@ import App from './App';
 import Matches from './matches';
 import About from './about';
 import Menu from './menu';
-import Hamburger from './menu/hamburger.js';
+import Hamburger from './menu/hamburger.jsx';
 
 const store = createStore(
   rootReducer
@@ -38,5 +37,3 @@ ReactDOM.render(
       </div>
     </BrowserRouter>
   </Provider>, document.getElementById('root'));
-
-serviceWorker.unregister();

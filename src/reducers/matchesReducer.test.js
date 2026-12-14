@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import matchesReducer from './matchesReducer';
 
 let initialState = null;
@@ -5,7 +6,7 @@ let initialState = null;
 const dateBackup = Date.now;
 
 beforeEach(() => {
-  global.Date.now = jest.fn(() => 'test date');
+  global.Date.now = vi.fn(() => 'test date');
 
   initialState = {
     completedMatches: [],

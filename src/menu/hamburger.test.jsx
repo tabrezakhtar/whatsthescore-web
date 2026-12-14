@@ -1,4 +1,5 @@
 import React from 'react';
+import { vi } from 'vitest';
 import { shallow } from 'enzyme';
 import { HamburgerRaw } from './hamburger';
 
@@ -32,7 +33,7 @@ describe ('when the burger menu is selected', () => {
 
 describe ('when the burger menu is clicked', () => {
   test('the toggleMenu function is called', () => {
-    const toggleMenuMock = jest.fn();
+    const toggleMenuMock = vi.fn();
 
     const wrapper = shallow(<HamburgerRaw selected={false} toggleMenu={toggleMenuMock}/>);
     wrapper.find('.hamburger').simulate('click');
