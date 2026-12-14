@@ -1,7 +1,15 @@
 import React from 'react';
-import { shallow } from 'enzyme';
-import App from './App';
+import { render } from '@testing-library/react';
+import moment from 'moment';
+import { AppRaw } from './App';
 
 it('renders without crashing', () => {
-  shallow(<App />);
+  render(
+    <AppRaw
+      matches={{runningScore: {games: '0-0'}}}
+      stopWatch={{stopWatch: moment()}}
+      dispatch={() => {}}
+      history={{push: () => {}}}
+    />
+  );
 });

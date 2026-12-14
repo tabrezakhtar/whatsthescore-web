@@ -1,19 +1,17 @@
 import React from 'react';
 import { connect } from 'react-redux'
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
 
 function Hamburger({selected, toggleMenu}) {
-  const isSelected = selected.selected ? ' is-active' : '';
-
   function burgerClick() {
     toggleMenu(!selected.selected);
   }
 
   return (
-    <button className={'hamburger hamburger--slider' + isSelected} type="button" onClick={burgerClick}>
-      <span className="hamburger-box">
-      <span className="hamburger-inner"></span>
-      </span>
-    </button>
+    <IconButton color="inherit" aria-label={selected.selected ? 'close navigation menu' : 'open navigation menu'} onClick={burgerClick} sx={{mr: 1}}>
+      <MenuIcon />
+    </IconButton>
   )
 }
 

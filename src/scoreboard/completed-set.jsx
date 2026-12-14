@@ -1,4 +1,7 @@
 import React from 'react';
+import Grid from '@mui/material/Grid';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 
 function CompletedSet({set}) {
   const isTiebreak = set.split(' ').length > 1;
@@ -20,14 +23,20 @@ function CompletedSet({set}) {
   }
 
   return (
-    <div className="set set-completed">
-      <div>
-        {p1Score} <span>{p1TbScore}</span>
-      </div>
-      <div>
-        {p2Score} <span>{p2TbScore}</span>
-      </div>
-    </div>
+    <Grid container spacing={2}>
+      <Grid size={6}>
+        <Stack direction="row" spacing={1}>
+          <Typography variant="h6">{p1Score}</Typography>
+          <Typography variant="body2">{p1TbScore}</Typography>
+        </Stack>
+      </Grid>
+      <Grid size={6}>
+        <Stack direction="row" spacing={1}>
+          <Typography variant="h6">{p2Score}</Typography>
+          <Typography variant="body2">{p2TbScore}</Typography>
+        </Stack>
+      </Grid>
+    </Grid>
   )
 }
 

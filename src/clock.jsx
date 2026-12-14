@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from "react";
+import Typography from '@mui/material/Typography';
 
 function Clock({startTime, saveTime, run}) {
   const [time, setTime] = useState(startTime);
@@ -23,7 +24,7 @@ function Clock({startTime, saveTime, run}) {
   });
 
   return (
-    <div className="clock">{time.format('HH:mm:ss')}</div>
+    <Typography align="center" variant="h6">{time.format('HH:mm:ss')}</Typography>
   )
 }
 

@@ -1,23 +1,16 @@
 import React from 'react';
-import { shallow } from 'enzyme';
-import Players from './players';
-import CurrentSet from './current-set';
-import CompletedSet from './completed-set';
+import { render, screen } from '@testing-library/react';
 import ScoreBoard from './index';
 
 test('displays score for each player', () => {
   const score = {
     games: '1-1'
   }
-  const wrapper = shallow(<ScoreBoard score={score} />);
+  render(<ScoreBoard score={score} />);
 
-  expect(wrapper.containsMatchingElement(
-    <div className="scoreboard">
-      <Players />
-      <div className="completed-set-container"></div>
-      <CurrentSet games={score.games}/>
-    </div>
-  )).toEqual(true);
+  expect(screen.getByText('Player1')).toBeInTheDocument();
+  expect(screen.getByText('Player2')).toBeInTheDocument();
+  expect(screen.getAllByText('1')).not.toHaveLength(0);
 });
 
 test('displays completed set along with the score', () => {
@@ -25,13 +18,10 @@ test('displays completed set along with the score', () => {
     games: '1-1',
     sets: ['6-1']
   }
-  const wrapper = shallow(<ScoreBoard score={score} />);
+  render(<ScoreBoard score={score} />);
 
-  expect(wrapper.containsMatchingElement(
-    <div className="scoreboard">
-      <Players />
-      <div className="completed-set-container"><CompletedSet set={score.sets[0]}/></div>
-      <CurrentSet games={score.games}/>
-    </div>
-  )).toEqual(true);
+  expect(screen.getByText('Player1')).toBeInTheDocument();
+  expect(screen.getByText('Player2')).toBeInTheDocument();
+  expect(screen.getByText('6')).toBeInTheDocument();
+  expect(screen.getAllByText('1')).not.toHaveLength(0);
 });

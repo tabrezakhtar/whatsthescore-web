@@ -1,18 +1,10 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render, screen } from '@testing-library/react';
 import Players from './players';
 
 test('displays the players', () => {
-  const wrapper = shallow(<Players />);
+  render(<Players />);
 
-  expect(wrapper.containsMatchingElement(
-    <div className="players">
-      <div>
-        Player1
-      </div>
-      <div>
-        Player2
-      </div>
-    </div>
-  )).toEqual(true);
+  expect(screen.getByText('Player1')).toBeInTheDocument();
+  expect(screen.getByText('Player2')).toBeInTheDocument();
 });
