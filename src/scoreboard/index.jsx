@@ -11,7 +11,7 @@ import Typography from '@mui/material/Typography';
 function ScoreBoard({score}) {
   const games = score.games ? score.games.split('-') : ['0', '0'];
   const sets = score.sets || [];
-  const playerSets = player => sets.map(set => set.split(' ')[0].split('-')[player]).join('  ') || '—';
+  const playerSets = player => sets.map(set => set.split(' ')[0].split('-')[player]).join('  ') || '-';
 
   return (
     <Paper elevation={0} sx={{
