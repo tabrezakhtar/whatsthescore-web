@@ -23,7 +23,7 @@ function ScoreBoard({score}) {
       borderRadius: '20px'
     }}>
       <Typography variant="overline" sx={{color: 'text.secondary', letterSpacing: '0.14em'}}>MATCH SCOREBOARD</Typography>
-      <TableContainer>
+      <TableContainer sx={{overflow: 'visible'}}>
         <Table size="small" aria-label="match scoreboard" sx={{tableLayout: 'fixed', width: '100%'}}>
           <TableHead>
             <TableRow>

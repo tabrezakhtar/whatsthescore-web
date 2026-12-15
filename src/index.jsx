@@ -5,6 +5,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CssBaseline from '@mui/material/CssBaseline';
 import Container from '@mui/material/Container';
+import GlobalStyles from '@mui/material/GlobalStyles';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import Toolbar from '@mui/material/Toolbar';
@@ -72,8 +73,15 @@ const theme = createTheme({
 createRoot(document.getElementById('root')).render(
   <ThemeProvider theme={theme}>
     <CssBaseline />
+    <GlobalStyles styles={{
+      html: {scrollbarGutter: 'stable', overflowX: 'hidden'},
+      body: {overflowX: 'hidden', scrollbarColor: 'rgba(255,255,255,0.3) transparent'}
+    }} />
     <Box sx={{
+      position: 'relative',
+      overflow: 'hidden',
       minHeight: '100vh',
+      '@supports (min-height: 100dvh)': {minHeight: '100dvh'},
       backgroundImage: `linear-gradient(180deg, rgba(7, 11, 12, 0.78), rgba(7, 11, 12, 0.94)), url(${import.meta.env.BASE_URL}bg.jpg)`,
       backgroundPosition: 'center',
       backgroundSize: 'cover',
