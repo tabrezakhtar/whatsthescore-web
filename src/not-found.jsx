@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 function NotFound() {
   return (
     <Stack spacing={2} sx={{alignItems: 'flex-start'}}>
-      <Typography variant="h1" component="h1" tabIndex={-1} data-page-heading>404</Typography>
+      <Typography variant="h1" component="h1" tabIndex={-1} data-page-heading sx={{outline: 'none'}}>404</Typography>
       <Typography variant="h5" component="h2">Page not found</Typography>
       <Typography color="text.secondary">That page does not exist.</Typography>
       <Button component={Link} to="/" variant="contained">Return home</Button>

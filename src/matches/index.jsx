@@ -11,7 +11,7 @@ import ScoreBoard from '../scoreboard';
 function Matches({matches}) {
   return (
     <Stack spacing={3}>
-      <Typography component="h1" variant="h1" tabIndex={-1} data-page-heading>Match history</Typography>
+      <Typography component="h1" variant="h1" tabIndex={-1} data-page-heading sx={{outline: 'none'}}>Match history</Typography>
       <Stack direction="row" spacing={1} sx={{flexWrap: 'wrap'}}>
         <Button component={Link} to="/" variant="contained">New match</Button>
         <Button component={Link} to="/" variant="outlined" color="inherit">Home</Button>
