@@ -10,6 +10,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
+import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import UndoIcon from '@mui/icons-material/Undo';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
@@ -182,9 +183,15 @@ function App({matches, stopWatch, dispatch, history}) {
               <Button disabled={isMatchDone} variant="contained" onClick={winPoint} fullWidth sx={{minHeight: 88, minWidth: 0, px: {xs: 1, sm: 2}, fontSize: 'clamp(0.78rem, 3.5vw, 1rem)'}}>+ Point won</Button>
             </Stack>
             <Stack direction="row" spacing={1} sx={{justifyContent: 'center'}}>
-              <IconButton aria-label="undo point" disabled={!canUndo} onClick={undoPoint} color="inherit"><UndoIcon /></IconButton>
-              <IconButton aria-label="reset match" onClick={() => setDialog('reset')} color="inherit"><RestartAltIcon /></IconButton>
-              <IconButton aria-label="finish match" onClick={() => setDialog('finish')} color="inherit"><FlagIcon /></IconButton>
+              <Tooltip title="Undo last point">
+                <span><IconButton aria-label="undo point" disabled={!canUndo} onClick={undoPoint} color="inherit"><UndoIcon /></IconButton></span>
+              </Tooltip>
+              <Tooltip title="Reset match">
+                <IconButton aria-label="reset match" onClick={() => setDialog('reset')} color="inherit"><RestartAltIcon /></IconButton>
+              </Tooltip>
+              <Tooltip title="Finish match">
+                <IconButton aria-label="finish match" onClick={() => setDialog('finish')} color="inherit"><FlagIcon /></IconButton>
+              </Tooltip>
             </Stack>
           </>
         )}

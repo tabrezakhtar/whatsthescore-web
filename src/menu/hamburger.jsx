@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux'
 import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
 import MenuIcon from '@mui/icons-material/Menu';
 
 function Hamburger({selected, toggleMenu}) {
@@ -9,9 +10,11 @@ function Hamburger({selected, toggleMenu}) {
   }
 
   return (
-    <IconButton color="inherit" aria-label={selected.selected ? 'close navigation menu' : 'open navigation menu'} onClick={burgerClick} sx={{mr: 1}}>
-      <MenuIcon />
-    </IconButton>
+    <Tooltip title={selected.selected ? 'Close menu' : 'Open menu'}>
+      <IconButton color="inherit" aria-label={selected.selected ? 'close navigation menu' : 'open navigation menu'} onClick={burgerClick} sx={{mr: 1}}>
+        <MenuIcon />
+      </IconButton>
+    </Tooltip>
   )
 }
 
