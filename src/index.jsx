@@ -136,11 +136,6 @@ function NavigationBar() {
   return (
     <AppBar position="static" elevation={0} sx={{background: 'transparent'}}>
       <Toolbar sx={{maxWidth: 600, width: '100%', minWidth: 0, boxSizing: 'border-box', mx: 'auto', px: {xs: 1, sm: 3}}}>
-        {location.pathname !== '/' && (
-          <Button color="inherit" startIcon={<ArrowBackIcon />} onClick={goBack} sx={{mr: 1}}>
-            Back
-          </Button>
-        )}
         <Hamburger />
         <Typography
           component={NavLink}
