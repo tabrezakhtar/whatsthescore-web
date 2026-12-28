@@ -145,11 +145,11 @@ function NavigationBar() {
         <Typography
           component={NavLink}
           to="/"
-          color="inherit"
           variant="h6"
           sx={{
             textDecoration: 'none',
-            '&:visited': {color: 'inherit'},
+            color: 'text.primary',
+            '&:visited, &:hover, &:active': {color: 'text.primary'},
             flexGrow: 1,
             fontWeight: 600,
             letterSpacing: '0.04em'
